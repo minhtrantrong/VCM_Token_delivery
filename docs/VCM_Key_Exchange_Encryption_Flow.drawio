@@ -1,0 +1,112 @@
+﻿<mxfile host="65bd71144e">
+    <diagram id="AOIKp3mN18XLkB5RwIJe" name="Page-1">
+        <mxGraphModel dx="1057" dy="819" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1600" pageHeight="1000" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="title" value="&lt;b&gt;VCM DRM Key Exchange and Encryption Flow&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:16px;&quot; color=&quot;#666666&quot;&gt;Playback path (streaming + secure download): key authority, grant delivery, decrypt, and key zeroization&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontFamily=Helvetica;fontSize=16;align=center;verticalAlign=middle;spacing=6;" parent="1" vertex="1">
+                    <mxGeometry x="350" y="20" width="900" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="cloud_lane" value="&lt;b&gt;Cloud Trust Boundary&lt;/b&gt;" style="swimlane;html=1;rounded=1;whiteSpace=wrap;fillColor=#f5f5f5;strokeColor=#666666;fontFamily=Helvetica;fontSize=16;startSize=28;" parent="1" vertex="1">
+                    <mxGeometry x="40" y="120" width="620" height="760" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend_title" value="&lt;b&gt;Legend&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontFamily=Helvetica;fontSize=16;align=center;verticalAlign=middle;" parent="cloud_lane" vertex="1">
+                    <mxGeometry x="381" y="590" width="214" height="36" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend1" value="Solid blue: media/data flow" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;fontFamily=Helvetica;fontSize=16;align=left;verticalAlign=middle;spacingLeft=8;" parent="cloud_lane" vertex="1">
+                    <mxGeometry x="381" y="636" width="214" height="32" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend2" value="Dashed purple: key/grant flow" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#9673a6;fontFamily=Helvetica;fontSize=16;align=left;verticalAlign=middle;spacingLeft=8;" parent="cloud_lane" vertex="1">
+                    <mxGeometry x="381" y="674" width="213" height="32" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend3" value="Red gate: security validation" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#b85450;fontFamily=Helvetica;fontSize=16;align=left;verticalAlign=middle;spacingLeft=8;" parent="cloud_lane" vertex="1">
+                    <mxGeometry x="381" y="712" width="214" height="32" as="geometry"/>
+                </mxCell>
+                <mxCell id="derive_working" value="&lt;b&gt;Derive Working Key&lt;/b&gt;&lt;br&gt;HKDF(master_key, session_nonce, device_id, content_id)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontFamily=Helvetica;fontSize=16;align=center;verticalAlign=middle;" parent="cloud_lane" vertex="1">
+                    <mxGeometry x="5" y="317" width="243" height="86" as="geometry"/>
+                </mxCell>
+                <mxCell id="grant_builder" value="&lt;b&gt;Build and Sign Session Grant&lt;/b&gt;&lt;br&gt;{session_id, expiry, key material, delivery_mode, token_rule=1:view}&lt;br&gt;+ digital signature" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontFamily=Helvetica;fontSize=16;align=center;verticalAlign=middle;" parent="cloud_lane" vertex="1">
+                    <mxGeometry x="368" y="214" width="230" height="96" as="geometry"/>
+                </mxCell>
+                <mxCell id="e4" value="working key&amp;nbsp;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;dashPattern=6 4;endArrow=block;endFill=1;strokeColor=#9673a6;fontFamily=Helvetica;fontSize=16;fontColor=#7a4f8f;" parent="cloud_lane" source="derive_working" target="grant_builder" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="cdn_segments" value="&lt;b&gt;CDN Encrypted Segments / Packages&lt;/b&gt;&lt;br&gt;AES-256 ciphertext + IV + auth tag" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontFamily=Helvetica;fontSize=16;align=center;verticalAlign=middle;" parent="cloud_lane" vertex="1">
+                    <mxGeometry x="9" y="463" width="250" height="76" as="geometry"/>
+                </mxCell>
+                <mxCell id="session_service" value="&lt;b&gt;Session Service&lt;/b&gt;&lt;br&gt;authorized START request (RBAC + token/view check)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontFamily=Helvetica;fontSize=16;align=center;verticalAlign=middle;" parent="cloud_lane" vertex="1">
+                    <mxGeometry x="323" y="69" width="230" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="client_lane" value="&lt;b&gt;Client Trust Boundary (Control Node + Headset)&lt;/b&gt;" style="swimlane;html=1;rounded=1;whiteSpace=wrap;fillColor=#f5f5f5;strokeColor=#666666;fontFamily=Helvetica;fontSize=16;startSize=30;" parent="1" vertex="1">
+                    <mxGeometry x="677" y="120" width="638" height="760" as="geometry"/>
+                </mxCell>
+                <mxCell id="control_node" value="&lt;b&gt;Edge Control Node&lt;/b&gt;&lt;br&gt;relays grant, playback start, and stream delivery mode" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontFamily=Helvetica;fontSize=16;align=center;verticalAlign=middle;" parent="client_lane" vertex="1">
+                    <mxGeometry x="50" y="118" width="230" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="hsm_key" value="&lt;b&gt;HSM Private Signing Key&lt;/b&gt;&lt;br&gt;server-only, non-exportable" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontFamily=Helvetica;fontSize=16;align=center;verticalAlign=middle;" parent="1" vertex="1">
+                    <mxGeometry x="44" y="190" width="250" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="title_key" value="&lt;b&gt;Per-Title Master Key&lt;/b&gt;&lt;br&gt;stored in secure key store" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontFamily=Helvetica;fontSize=16;align=center;verticalAlign=middle;" parent="1" vertex="1">
+                    <mxGeometry x="43" y="300" width="250" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="headset_drm" value="&lt;b&gt;Headset DRM Module&lt;/b&gt;&lt;br&gt;secure runtime for key handling" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontFamily=Helvetica;fontSize=16;align=center;verticalAlign=middle;" parent="1" vertex="1">
+                    <mxGeometry x="1048" y="182" width="250" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="verify" value="&lt;b&gt;Verify Grant&lt;/b&gt;&lt;br&gt;signature, expiry, app integrity, anti-debug" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontFamily=Helvetica;fontSize=16;align=center;verticalAlign=middle;" parent="1" vertex="1">
+                    <mxGeometry x="1048" y="292" width="250" height="86" as="geometry"/>
+                </mxCell>
+                <mxCell id="unwrap" value="&lt;b&gt;Unwrap/Load Working Key&lt;/b&gt;&lt;br&gt;volatile memory only (no disk write)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontFamily=Helvetica;fontSize=16;align=center;verticalAlign=middle;" parent="1" vertex="1">
+                    <mxGeometry x="1048" y="419" width="250" height="76" as="geometry"/>
+                </mxCell>
+                <mxCell id="decrypt" value="&lt;b&gt;Decrypt Stream / Package&lt;/b&gt;&lt;br&gt;AES-256 decrypt into secure buffer" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontFamily=Helvetica;fontSize=16;align=center;verticalAlign=middle;" parent="1" vertex="1">
+                    <mxGeometry x="1048" y="540" width="250" height="76" as="geometry"/>
+                </mxCell>
+                <mxCell id="render" value="&lt;b&gt;Playback Render&lt;/b&gt;&lt;br&gt;decoded frames to GPU/codec buffer" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontFamily=Helvetica;fontSize=16;align=center;verticalAlign=middle;" parent="1" vertex="1">
+                    <mxGeometry x="1048" y="662" width="250" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="zeroize" value="&lt;b&gt;Session End / Error&lt;/b&gt;&lt;br&gt;zeroize working key + invalidate grant" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontFamily=Helvetica;fontSize=16;align=center;verticalAlign=middle;" parent="1" vertex="1">
+                    <mxGeometry x="1048" y="774" width="250" height="72" as="geometry"/>
+                </mxCell>
+                <mxCell id="e1" value="authorize START" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#6c8ebf;fontFamily=Helvetica;fontSize=16;fontColor=#3d6591;" parent="1" source="session_service" target="control_node" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e2" value="use for grant signature" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;dashPattern=6 4;endArrow=block;endFill=1;strokeColor=#9673a6;fontFamily=Helvetica;fontSize=16;fontColor=#7a4f8f;" parent="1" source="hsm_key" target="grant_builder" edge="1">
+                    <mxGeometry x="-0.2915" relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="339" y="225"/>
+                            <mxPoint x="339" y="382"/>
+                        </Array>
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e3" value="source key" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;dashPattern=6 4;endArrow=block;endFill=1;strokeColor=#9673a6;fontFamily=Helvetica;fontSize=16;fontColor=#7a4f8f;" parent="1" source="title_key" target="derive_working" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e5" value="signed session grant" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;dashPattern=6 4;endArrow=block;endFill=1;strokeColor=#9673a6;fontFamily=Helvetica;fontSize=16;fontColor=#7a4f8f;" parent="1" source="grant_builder" target="control_node" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e6" value="forward grant" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;dashPattern=6 4;endArrow=block;endFill=1;strokeColor=#9673a6;fontFamily=Helvetica;fontSize=16;fontColor=#7a4f8f;" parent="1" source="control_node" target="headset_drm" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e7" value="security gate" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#b85450;fontFamily=Helvetica;fontSize=16;fontColor=#9b3a34;" parent="1" source="headset_drm" target="verify" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e8" value="if pass: allow key load" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#6c8ebf;fontFamily=Helvetica;fontSize=16;fontColor=#3d6591;" parent="1" source="verify" target="unwrap" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e9" value="encrypted stream segments / download package" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#6c8ebf;fontFamily=Helvetica;fontSize=16;fontColor=#3d6591;" parent="1" source="cdn_segments" target="decrypt" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e10" value="working key in volatile memory" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;dashPattern=6 4;endArrow=block;endFill=1;strokeColor=#9673a6;fontFamily=Helvetica;fontSize=16;fontColor=#7a4f8f;" parent="1" source="unwrap" target="decrypt" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e11" value="decoded frames" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#6c8ebf;fontFamily=Helvetica;fontSize=16;fontColor=#3d6591;" parent="1" source="decrypt" target="render" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e12" value="on COMPLETE / ERROR" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#b85450;fontFamily=Helvetica;fontSize=16;fontColor=#9b3a34;" parent="1" source="render" target="zeroize" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>

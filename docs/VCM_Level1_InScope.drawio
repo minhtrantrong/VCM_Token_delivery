@@ -1,0 +1,48 @@
+<mxfile host="65bd71144e">
+    <diagram id="vcm-l1" name="VCM L1 In-Scope Domains">
+        <mxGraphModel dx="887" dy="955" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1600" pageHeight="1000" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="title" value="VCM Level 1 Architecture - In-Scope Product Domains" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=28;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="360" y="30" width="880" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="cloud" value="Cloud Control Plane&#xa;&#xa;- Users + RBAC authorization&#xa;- Session state machine&#xa;- Token ledger and entitlements (1 token = 1 view)&#xa;- View event counting and reporting&#xa;- Fraud/policy and admin controls&#xa;- Payments, reporting, notifications" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=16;fontStyle=1;align=left;spacingLeft=10;" parent="1" vertex="1">
+                    <mxGeometry x="529" y="234" width="381" height="180" as="geometry"/>
+                </mxCell>
+                <mxCell id="control" value="Location Control Node (Windows Desktop)&#xa;&#xa;- Site orchestration&#xa;- Offline entitlement/journal&#xa;- Stream relay + secure download cache&#xa;- Local fleet control and diagnostics&#xa;- Sync start and runtime commands" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=16;fontStyle=1;align=left;spacingLeft=10;" parent="1" vertex="1">
+                    <mxGeometry x="520" y="497" width="390" height="173" as="geometry"/>
+                </mxCell>
+                <mxCell id="quest" value="Quest 3 Playback Client&#xa;&#xa;- Streaming + download playback and synchronization&#xa;- DRM and integrity checks&#xa;- Device telemetry and health" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=16;fontStyle=1;align=left;spacingLeft=10;" parent="1" vertex="1">
+                    <mxGeometry x="932" y="741.5" width="300" height="132" as="geometry"/>
+                </mxCell>
+                <mxCell id="mobile" value="Mobile Application (Owner/Operator/Admin)&#xa;&#xa;- Monitoring, alerts, and view counters&#xa;- Token purchase and finance visibility&#xa;- Role-scoped operations" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=16;fontStyle=1;align=left;spacingLeft=10;" parent="1" vertex="1">
+                    <mxGeometry x="520" y="740" width="390" height="135" as="geometry"/>
+                </mxCell>
+                <mxCell id="e1" value="Authoritative control, policy, reconciliation" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#6c8ebf;endArrow=block;endFill=1;fontSize=16;" parent="1" source="control" target="cloud" edge="1">
+                    <mxGeometry x="0.0323" y="9" relative="1" as="geometry">
+                        <mxPoint y="-1" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e2" value="Session commands, delivery mode, edge stream relay, telemetry" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#82b366;endArrow=block;endFill=1;fontSize=16;exitX=1;exitY=0.5;exitDx=0;exitDy=0;curved=0;" parent="1" source="control" target="quest" edge="1">
+                    <mxGeometry x="0.7379" relative="1" as="geometry">
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e3" value="Business APIs,&amp;nbsp;&lt;div&gt;alerts, purchases, view reports&lt;/div&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#d6b656;endArrow=block;endFill=1;fontSize=16;entryX=0;entryY=0.5;entryDx=0;entryDy=0;labelBackgroundColor=none;" parent="1" source="mobile" target="cloud" edge="1">
+                    <mxGeometry x="0.3173" relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="479" y="324"/>
+                        </Array>
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e4" value="Operational status and actions" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#b85450;dashed=1;endArrow=block;endFill=1;fontSize=16;entryX=0.5;entryY=1;entryDx=0;entryDy=0;curved=0;" parent="1" source="mobile" target="control" edge="1">
+                    <mxGeometry x="0.2" relative="1" as="geometry">
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>

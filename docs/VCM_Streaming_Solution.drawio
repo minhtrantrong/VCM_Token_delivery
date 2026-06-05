@@ -1,0 +1,57 @@
+<mxfile host="65bd71144e">
+    <diagram name="VR Delivery Solution (Streaming + Download)" id="0">
+        <mxGraphModel dx="456" dy="789" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1600" pageHeight="1200" background="#ffffff" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="3" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="contentPrep" target="cloudServices">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="contentPrep" value="Content Preparation (8K Resolution)" style="shape=rectangle;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" parent="1" vertex="1">
+                    <mxGeometry x="40" y="-30" width="160" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="cdn" value="CDN / Package Store" style="shape=ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" parent="1" vertex="1">
+                    <mxGeometry x="300" y="85" width="120" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="controlNode" value="Control Node&lt;div&gt;Streaming relay + secure download cache&lt;/div&gt;&lt;div&gt;&lt;b&gt;MediaMTX or SRS&lt;/b&gt;&lt;/div&gt;" style="shape=rectangle;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" parent="1" vertex="1">
+                    <mxGeometry x="280" y="184" width="160" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="headset1" value="Headset 1&lt;div&gt;Stream or Download&lt;/div&gt;" style="shape=ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" parent="1" vertex="1">
+                    <mxGeometry x="140" y="320" width="120" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="headset2" value="Headset 2&lt;div&gt;Stream or Download&lt;/div&gt;" style="shape=ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=12;fontColor=default;" parent="1" vertex="1">
+                    <mxGeometry x="300" y="320" width="120" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="headset3" value="Headset n&lt;div&gt;Stream or Download&lt;/div&gt;" style="shape=ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=12;fontColor=default;" parent="1" vertex="1">
+                    <mxGeometry x="460" y="320" width="120" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="2" style="edgeStyle=none;html=1;rounded=1;strokeColor=#6c8ebf;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=11;fontColor=default;labelBackgroundColor=default;endArrow=classic;" parent="1" source="cloudServices" target="cdn" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="cloudServices" value="Cloud Services&lt;div&gt;RBAC + session grants + 1 token = 1 view&lt;/div&gt;" style="shape=rectangle;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" parent="1" vertex="1">
+                    <mxGeometry x="280" y="-30" width="160" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="ledgerNode" value="Token Ledger&lt;div&gt;View Count Update&lt;/div&gt;" style="shape=rectangle;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" parent="1" vertex="1">
+                    <mxGeometry x="620" y="184" width="170" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="cdnToControl" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#6c8ebf;" parent="1" source="cdn" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="360" y="184" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="controlToHeadset1" value="stream" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#6c8ebf;" parent="1" source="controlNode" target="headset1" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="controlToHeadset2" value="stream" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#6c8ebf;" parent="1" source="controlNode" target="headset2" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="controlToHeadset3" value="stream" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#6c8ebf;" parent="1" source="controlNode" target="headset3" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="controlToLedger" value="playback events -&gt; update view count" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#6c8ebf;endArrow=block;endFill=1;" parent="1" source="controlNode" target="ledgerNode" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>
