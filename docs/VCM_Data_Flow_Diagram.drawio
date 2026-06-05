@@ -1,6 +1,6 @@
 <mxfile host="65bd71144e">
     <diagram id="vcm-dfd-context" name="VCM DFD - Context">
-        <mxGraphModel dx="1163" dy="819" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="2200" pageHeight="1400" background="#ffffff" math="0" shadow="0">
+        <mxGraphModel dx="642" dy="471" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="2200" pageHeight="1400" background="#ffffff" math="0" shadow="0">
             <root>
                 <mxCell id="0"/>
                 <mxCell id="1" parent="0"/>
@@ -63,7 +63,7 @@
                         <mxPoint as="offset"/>
                     </mxGeometry>
                 </mxCell>
-                <mxCell id="ctx-e5" value="session start, telemetry, reconcile upload" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#C97B2B;endArrow=block;endFill=1;fontSize=16;" parent="1" source="ctx-control" target="ctx-platform" edge="1">
+                <mxCell id="ctx-e5" value="session start, telemetry,&amp;nbsp;&lt;div&gt;view tracking, reconcile upload&lt;/div&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#C97B2B;endArrow=block;endFill=1;fontSize=16;" parent="1" source="ctx-control" target="ctx-platform" edge="1">
                     <mxGeometry x="0.5828" relative="1" as="geometry">
                         <Array as="points">
                             <mxPoint x="714" y="787"/>
@@ -71,12 +71,12 @@
                         <mxPoint y="1" as="offset"/>
                     </mxGeometry>
                 </mxCell>
-                <mxCell id="ctx-e6" value="policies, offline packs, auth grants, kill switch" style="rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#C97B2B;endArrow=block;endFill=1;fontSize=16;exitX=0.065;exitY=0.735;exitDx=0;exitDy=0;exitPerimeter=0;edgeStyle=orthogonalEdgeStyle;" parent="1" source="ctx-platform" target="ctx-control" edge="1">
+                <mxCell id="ctx-e6" value="policies, offline packs,&amp;nbsp;&lt;div&gt;auth grants, kill switch&lt;/div&gt;" style="rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#C97B2B;endArrow=block;endFill=1;fontSize=16;exitX=0.065;exitY=0.735;exitDx=0;exitDy=0;exitPerimeter=0;edgeStyle=orthogonalEdgeStyle;" parent="1" source="ctx-platform" target="ctx-control" edge="1">
                     <mxGeometry x="0.672" y="4" relative="1" as="geometry">
                         <mxPoint as="offset"/>
                     </mxGeometry>
                 </mxCell>
-                <mxCell id="ctx-e7" value="grants, session parameters, stream/download entitlement" style="rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#4F8A4F;endArrow=block;endFill=1;fontSize=16;edgeStyle=orthogonalEdgeStyle;exitX=0.98;exitY=0.358;exitDx=0;exitDy=0;exitPerimeter=0;" parent="1" source="ctx-platform" target="ctx-quest" edge="1">
+                <mxCell id="ctx-e7" value="grants, session parameters,&amp;nbsp;&lt;div&gt;stream/download entitlement&lt;/div&gt;" style="rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#4F8A4F;endArrow=block;endFill=1;fontSize=16;edgeStyle=orthogonalEdgeStyle;exitX=0.98;exitY=0.358;exitDx=0;exitDy=0;exitPerimeter=0;" parent="1" source="ctx-platform" target="ctx-quest" edge="1">
                     <mxGeometry x="-0.2587" y="-5" relative="1" as="geometry">
                         <mxPoint x="914" y="362" as="sourcePoint"/>
                         <Array as="points">
@@ -85,7 +85,7 @@
                         <mxPoint as="offset"/>
                     </mxGeometry>
                 </mxCell>
-                <mxCell id="ctx-e8" value="playback telemetry, health, integrity signals, view evidence" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#4F8A4F;endArrow=block;endFill=1;fontSize=16;" parent="1" source="ctx-quest" target="ctx-platform" edge="1">
+                <mxCell id="ctx-e8" value="playback telemetry, health, integrity signals,&amp;nbsp;&lt;div&gt;view evidence&lt;/div&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#4F8A4F;endArrow=block;endFill=1;fontSize=16;" parent="1" source="ctx-quest" target="ctx-platform" edge="1">
                     <mxGeometry x="-0.7581" relative="1" as="geometry">
                         <Array as="points">
                             <mxPoint x="1275" y="503"/>
@@ -93,7 +93,7 @@
                         <mxPoint as="offset"/>
                     </mxGeometry>
                 </mxCell>
-                <mxCell id="ctx-e9" value="logs, metrics, traces, audit events" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#B28B00;endArrow=block;endFill=1;fontSize=16;entryX=0.5;entryY=0;entryDx=0;entryDy=0;exitX=0.896;exitY=0.793;exitDx=0;exitDy=0;exitPerimeter=0;" parent="1" source="ctx-platform" target="ctx-obsv" edge="1">
+                <mxCell id="ctx-e9" value="logs, metrics,&amp;nbsp;&lt;div&gt;traces, audit events&lt;/div&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#B28B00;endArrow=block;endFill=1;fontSize=16;entryX=0.5;entryY=0;entryDx=0;entryDy=0;exitX=0.896;exitY=0.793;exitDx=0;exitDy=0;exitPerimeter=0;" parent="1" source="ctx-platform" target="ctx-obsv" edge="1">
                     <mxGeometry x="0.5186" relative="1" as="geometry">
                         <Array as="points">
                             <mxPoint x="1068" y="574"/>

@@ -124,7 +124,7 @@ The architecture separates authoritative cloud services from local location orch
 
 **Design principle:** commercial state is centralized and auditable, while playback authorization is short-lived and session-bound. Offline operation is bounded and continuously reconcilable.
 
-**6. Protection Mechanisms**
+**6. Protection and View Counting Mechanisms**
 
 **MULTI-LAYERED SECURITY AND COMMERCIAL INTEGRITY**
 
@@ -136,25 +136,9 @@ The architecture separates authoritative cloud services from local location orch
 | 2. Reservation and Commitment | Two-step token accounting. | Available -> Reserved -> Committed -> Consumed; idempotent commit behavior. | Safe retries and no duplicate consumption. |
 | 3. Offline Boundedness | Signed, expiring entitlement packs. | Signature, expiry, location, and monotonic counter checks are mandatory. | Controlled offline continuity with tamper detection. |
 | 4. DRM and Delivery Protection | Session-scoped grant validation for streaming/download playback. | Grant validity, integrity checks, protected runtime handling, no unrestricted playback. | Reduces unauthorized usage and content leakage risk. |
-| 5. Anti-Fraud and Integrity Signals | Hard gates + behavioral scoring. | Single active session per device, location suspension, suspicious pattern scoring. | Early detection and enforceable remediation. |
-| 6. Audit and Reconciliation | Append-only records and settlement jobs. | Immutable entries, dispute evidence, finance-ready exports. | Strong traceability and operational trust. |
+| 5. Audit and Reconciliation | Append-only records and settlement jobs. | Immutable entries, dispute evidence, finance-ready exports. | Strong traceability and operational trust. |
 
-**7. Key Management and DRM Model**
-
-**SESSION-SCOPED AUTHORIZATION AND TRUST BOUNDARIES**
-
-![Figure 7 - Key Exchange and Trust Boundary](images/VCM_Key_Exchange_Encryption_Flow.png)
-
-![Figure 8 - DRM Key Hierarchy](images/Hierarchy.png)
-
-| **Control Area** | **Implementation Direction** |
-| --- | --- |
-| Grant authority | Cloud signs short-lived playback grants tied to session, device, and policy. |
-| Key custody | Private signing material remains server-side under KMS/HSM governance. |
-| Runtime protection | Headset validates grant and integrity before protected playback path is allowed. |
-| Session end handling | Session authorization is invalidated at completion/failure; evidence retained for audit. |
-
-**8. Recommended Technology Stack**
+**7. Recommended Technology Stack**
 
 **IMPLEMENTATION BASELINE**
 
@@ -169,7 +153,7 @@ The architecture separates authoritative cloud services from local location orch
 | Eventing | Kafka-compatible event bus | Async workflows for commit, fraud, and reconciliation. |
 | Observability | OpenTelemetry, Prometheus, Grafana, SIEM export | Operational visibility and audit evidence support. |
 
-**9. Project Communication Flow**
+**8. Project Communication Flow**
 
 **DELIVERY GOVERNANCE**
 
@@ -185,7 +169,7 @@ The architecture separates authoritative cloud services from local location orch
 | Weekly Review | Review progress, risk, and decisions required. | Status report and risk updates. |
 | Milestone Review | Validate delivered capability packages. | Sign-off decisions and backlog adjustments. |
 
-**10. Proposed Solution Packaging**
+**9. Proposed Solution Packaging**
 
 **CAPABILITY-BASED PACKAGING (NO FIXED TIMELINE DEPENDENCY)**
 
@@ -195,7 +179,7 @@ The architecture separates authoritative cloud services from local location orch
 | Extended Operations Package | Operational resilience | Offline entitlement packs, reconciliation automation, fraud signal expansion, finance export hardening. |
 | Advanced Intelligence Package | Optimization and scale | Advanced analytics, optional ML fraud detection, regional reporting, multi-region deployment options. |
 
-**11. Team and Effort Estimate**
+**10. Team and Effort Estimate**
 
 **5 CORE MEMBERS x 3 MONTHS = 15 MAN-MONTHS**
 
@@ -205,7 +189,7 @@ The architecture separates authoritative cloud services from local location orch
 | Developer | 3 | Service implementation, APIs, workflow logic, reconciliation, reporting endpoints. |
 | QA / DevOps Engineer | 1 | Test strategy, CI/CD, release quality gates, observability baseline. |
 
-**12. Commercial Estimate**
+**11. Commercial Estimate**
 
 **PRELIMINARY DEVELOPMENT COST**
 
@@ -217,7 +201,7 @@ The architecture separates authoritative cloud services from local location orch
 | Hardware / devices | Procurement-dependent | To be confirmed | Assumes required headset/device availability. |
 | Post go-live support | SLA-dependent | To be quoted separately | Optional support package after handover. |
 
-**13. Assumptions and Prerequisites**
+**12. Assumptions and Prerequisites**
 
 **KEY CONDITIONS FOR EFFICIENT DELIVERY**
 
@@ -229,7 +213,7 @@ The architecture separates authoritative cloud services from local location orch
 | Payment readiness | Payment test/prod configuration and webhook setup are available. | Purchase-to-entitlement flow not fully testable. |
 | Security governance | Key custody, retention, and audit requirements are confirmed. | Security sign-off delays and possible redesign. |
 
-**14. Handover and Operation Support**
+**13. Handover and Operation Support**
 
 **POST-IMPLEMENTATION READINESS**
 

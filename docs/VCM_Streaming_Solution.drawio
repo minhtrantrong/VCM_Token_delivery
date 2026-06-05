@@ -1,6 +1,6 @@
 <mxfile host="65bd71144e">
     <diagram name="VR Delivery Solution (Streaming + Download)" id="0">
-        <mxGraphModel dx="456" dy="789" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1600" pageHeight="1200" background="#ffffff" math="0" shadow="0">
+        <mxGraphModel dx="642" dy="871" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1600" pageHeight="1200" background="#ffffff" math="0" shadow="0">
             <root>
                 <mxCell id="0"/>
                 <mxCell id="1" parent="0"/>
@@ -31,8 +31,8 @@
                 <mxCell id="cloudServices" value="Cloud Services&lt;div&gt;RBAC + session grants + 1 token = 1 view&lt;/div&gt;" style="shape=rectangle;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" parent="1" vertex="1">
                     <mxGeometry x="280" y="-30" width="160" height="80" as="geometry"/>
                 </mxCell>
-                <mxCell id="ledgerNode" value="Token Ledger&lt;div&gt;View Count Update&lt;/div&gt;" style="shape=rectangle;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" parent="1" vertex="1">
-                    <mxGeometry x="620" y="184" width="170" height="80" as="geometry"/>
+                <mxCell id="ledgerNode" value="Token Ledger&lt;div&gt;View Count Update&lt;/div&gt;" style="shape=rectangle;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+                    <mxGeometry x="482" y="-31" width="170" height="80" as="geometry"/>
                 </mxCell>
                 <mxCell id="cdnToControl" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#6c8ebf;" parent="1" source="cdn" edge="1">
                     <mxGeometry relative="1" as="geometry">
@@ -48,8 +48,15 @@
                 <mxCell id="controlToHeadset3" value="stream" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#6c8ebf;" parent="1" source="controlNode" target="headset3" edge="1">
                     <mxGeometry relative="1" as="geometry"/>
                 </mxCell>
-                <mxCell id="controlToLedger" value="playback events -&gt; update view count" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#6c8ebf;endArrow=block;endFill=1;" parent="1" source="controlNode" target="ledgerNode" edge="1">
-                    <mxGeometry relative="1" as="geometry"/>
+                <mxCell id="controlToLedger" value="playback events -&gt; update view count" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#6c8ebf;endArrow=block;endFill=1;" edge="1" parent="1">
+                    <mxGeometry x="0.6299" y="4" relative="1" as="geometry">
+                        <mxPoint x="440" y="200" as="sourcePoint"/>
+                        <mxPoint x="567" y="50" as="targetPoint"/>
+                        <Array as="points">
+                            <mxPoint x="567" y="200"/>
+                        </Array>
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
                 </mxCell>
             </root>
         </mxGraphModel>
