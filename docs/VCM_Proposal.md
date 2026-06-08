@@ -29,7 +29,7 @@
 | 07 | Key Management and DRM Model | Session-scoped authorization and trust boundaries. |
 | 08 | Recommended Technology Stack | Baseline technology choices for implementation. |
 | 09 | Project Communication Flow | VCM and ST UNITED governance and communication model. |
-| 10 | Proposed Solution Packaging | Core, extended, and optional advanced capability packages. |
+| 10 | Phased Delivery Plan to Complete Requirements | Phase 1 foundation, Phase 2 completion of remaining mandatory requirements, and Phase 3 production hardening and scale. |
 | 11 | Team and Effort Estimate | 5-person team and 15 man-month estimate. |
 | 12 | Commercial Estimate | Preliminary development and non-development cost model. |
 | 13 | Assumptions and Prerequisites | Conditions required for efficient delivery and risk control. |
@@ -169,19 +169,25 @@ The architecture separates authoritative cloud services from local location orch
 | Weekly Review | Review progress, risk, and decisions required. | Status report and risk updates. |
 | Milestone Review | Validate delivered capability packages. | Sign-off decisions and backlog adjustments. |
 
-**9. Proposed Solution Packaging**
+**9. Phased Delivery Plan to Complete Requirements**
 
-**CAPABILITY-BASED PACKAGING (NO FIXED TIMELINE DEPENDENCY)**
+**THREE-PHASE EXECUTION MODEL ALIGNED TO VCM FINAL REQUIREMENTS**
 
-| **Package** | **Focus** | **Included Capabilities** |
-| --- | --- | --- |
-| Core Solution Package | Commercial control foundation | RBAC, token purchase, reservation/commit, 1 token = 1 view, view counting, stream/download support, baseline audit. |
-| Extended Operations Package | Operational resilience | Offline entitlement packs, reconciliation automation, fraud signal expansion, finance export hardening. |
-| Advanced Intelligence Package | Optimization and scale | Advanced analytics, optional ML fraud detection, regional reporting, multi-region deployment options. |
+The delivery plan below is aligned to the requirements baseline.
+
+| **Phase** | **Objective** | **Requirement Coverage** | **Main Deliverables** |
+| --- | --- | --- | --- |
+| Phase 1 - Foundation and Core Commercial Control | Establish the secure operating baseline and core monetization workflow. | Identity/RBAC, token purchase, reservation/commit, 1 token = 1 view, session lifecycle baseline, stream/download enablement, base audit. | Core APIs, ledger foundation, session controls, initial mobile/operator flows, baseline observability. |
+| Phase 2 - Full Mandatory Requirement Completion | Complete all remaining mandatory release requirements from the requirements document, including DRM encryption and key management completion. | Offline entitlement pack lifecycle, bounded offline operations, full reconciliation after reconnect, device registry hardening, anti-fraud rule engine and enforcement workflow, push alerts, admin suspend/resume controls, reporting endpoints, payment webhook hardening, runbook-ready monitoring/alerts, encrypted media workflow, and production key management for DRM protection. | Offline pack issuer/validator, reconciliation pipeline, fraud scoring service, notification policies, full reporting API set, DRM encryption/key lifecycle implementation, and UAT package for mandatory scope. |
+| Phase 3 - Production Hardening and Scale Readiness | Finalize enterprise-grade operation, resilience, and rollout readiness across franchise scale. | Performance and resilience hardening, security hardening and verification artifacts, disaster recovery readiness, release/rollback governance, regional deployment readiness, advanced analytics and optional ML fraud enhancement. | Non-functional test evidence (load/soak/chaos), security review package, DR drill outputs, release governance checklist, scale deployment blueprint, optional advanced intelligence module. |
+
+|  |
+| --- |
+| **Phase Completion Rule** Phase 2 + Phase 3 complete the full requirement baseline, including mandatory capabilities, operational controls, acceptance criteria evidence, and production readiness artifacts. |
 
 **10. Team and Effort Estimate**
 
-**5 CORE MEMBERS x 3 MONTHS = 15 MAN-MONTHS**
+**PHASED DELIVERY RESOURCING BASELINE**
 
 | **Role** | **Qty** | **Primary Responsibilities** |
 | --- | --- | --- |
@@ -189,13 +195,21 @@ The architecture separates authoritative cloud services from local location orch
 | Developer | 3 | Service implementation, APIs, workflow logic, reconciliation, reporting endpoints. |
 | QA / DevOps Engineer | 1 | Test strategy, CI/CD, release quality gates, observability baseline. |
 
+| **Phase** | **Indicative Effort Model** | **Commercial Note** |
+| --- | --- | --- |
+| Phase 1 | 5 core members x 2 months = 10 man-months | Covered by current preliminary estimate. |
+| Phase 2 | To be finalized after Phase 1 sign-off and gap confirmation. 5 core members x 1 months =  5 man-months | Quoted as add-on implementation scope to complete remaining mandatory requirements. |
+| Phase 3 | To be finalized based on selected hardening and scale targets. 5 core members x 1 months =  5 man-months | Quoted as production hardening and expansion scope. |
+
 **11. Commercial Estimate**
 
 **PRELIMINARY DEVELOPMENT COST**
 
 | **Cost Item** | **Basis** | **Estimated Amount** | **Notes** |
 | --- | --- | --- | --- |
-| Development implementation services | 15 man-months | USD 36,000 | Includes design, development, integration, testing, UAT support, and handover for baseline scope. |
+| Development implementation services (Phase 1) | 15 man-months | USD 36,000 | Includes design, development, integration, testing, UAT support, and handover for baseline scope. |
+| Development implementation services (Phase 2) | Additional phase scope | To be quoted separately | Finalized from approved gap list to complete all remaining mandatory requirements. |
+| Development implementation services (Phase 3) | Additional phase scope | To be quoted separately | Finalized from agreed production hardening and scale-readiness targets. |
 | Third-party licenses and usage fees | Actual usage / vendor quote | To be quoted separately | Payment provider, KMS/HSM, cloud/CDN/object storage, external security tooling/testing. |
 | Infrastructure and runtime cost | Environment-dependent | To be quoted separately | Compute, storage, network, backup, logging, monitoring resources. |
 | Hardware / devices | Procurement-dependent | To be confirmed | Assumes required headset/device availability. |
